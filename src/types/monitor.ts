@@ -8,8 +8,8 @@ export interface Monitor {
 }
 
 export interface MonitorGridConfig {
-  layout: '1x1' | '2x2' | '3x3' | '4x4' | '5x5';
+  layout: '1x1' | '2x2' | '3x3' | '4x4' | '5x5' | '6x6';
   selectedMonitors: string[];
 }
 
-export type GridLayout = '1x1' | '2x2' | '3x3' | '4x4' | '5x5';
+export type GridLayout = '1x1' | '2x2' | '3x3' | '4x4' | '5x5' | '6x6';

@@ -12,11 +12,13 @@
   "app": {
     "windows": [
       {
-        "title": "tauri-go2rtc-vue",
+        "title": "Monitor Screen",
         "center": true,
         "fullscreen": false,
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "minWidth": 1280,
+        "minHeight": 720
       }
     ],
     "security": {

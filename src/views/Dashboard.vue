@@ -1,11 +1,11 @@
 <template>
   <div class="dashboard fade-in">
     <!-- 侧边栏 -->
-    <MonitorSidebar 
+    <!-- <MonitorSidebar 
       v-model:selectedMonitors="selectedMonitors"
       @highlightMonitor="handleHighlightMonitor"
       class="slide-in"
-    />
+    /> -->
     
     <!-- 主内容区 -->
     <div class="main-content">
@@ -13,7 +13,6 @@
       <div class="toolbar">
         <div class="toolbar-left">
           <div class="layout-controls">
-            <label class="layout-label">布局</label>
             <div class="layout-selector">
               <button 
                 v-for="layout in gridLayouts" 
@@ -39,7 +38,7 @@
               <line x1="8" y1="21" x2="16" y2="21"/>
               <line x1="12" y1="17" x2="12" y2="21"/>
             </svg>
-            监控大屏
+            Monitor Screen
           </h1>
           <div class="connection-status">
             <div class="status-dot" :class="{ online: isConnected, pulse: !isConnected }"></div>
@@ -48,6 +47,18 @@
         </div>
 
         <div class="toolbar-right">
+          <button 
+            class="btn-icon action-btn" 
+             @click="refreshPage()"
+            title="刷新"
+          >
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+              <path d="M3 21v-5h5"/>
+            </svg>
+          </button>
           <button 
             class="btn-icon action-btn" 
             @click="toggleFullscreen" 
@@ -69,35 +80,33 @@
           <button 
             class="btn-icon action-btn" 
             @click="showServerSettings = true" 
-            title="服务器设置"
+            title="设置"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
           </button>
-          <div class="user-menu">
-            <div class="user-info">
-              <div class="user-avatar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              </div>
-              <span class="username">{{ currentUser?.username }}</span>
-            </div>
+          <!-- <button 
+            class="btn-icon action-btn" 
+            @click="showAddDialog = true"
+            title="添加地址"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 5v14m-7-7h14"/>
+            </svg>
+          </button> -->
             <button 
-              class="btn-secondary logout-btn" 
-              @click="handleLogout"
+              class="btn-icon exit-btn" 
+              @click="exit_app"
+              title="退出"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                 <polyline points="16,17 21,12 16,7"/>
                 <line x1="21" y1="12" x2="9" y2="12"/>
               </svg>
-              退出登录
             </button>
-          </div>
         </div>
       </div>
 
@@ -115,22 +124,23 @@
       v-model="showServerSettings"
       @configChanged="handleServerConfigChanged"
     />
-  </div>
+    </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import { useRouter } from 'vue-router';
-import { useAuth } from '../composables/useAuth';
+// import { useRouter } from 'vue-router';
+// import { useAuth } from '../composables/useAuth';
 import { useMonitors } from '../composables/useMonitors';
 import { useServerConfig } from '../composables/useServerConfig';
-import MonitorSidebar from '../components/MonitorSidebar.vue';
+// import MonitorSidebar from '../components/MonitorSidebar.vue';
 import MonitorGrid from '../components/MonitorGrid.vue';
 import ServerSettings from '../components/ServerSettings.vue';
 import type { GridLayout } from '../types/monitor';
+import { invoke } from '@tauri-apps/api/core';
 
-const router = useRouter();
-const { currentUser, logout } = useAuth();
+// const router = useRouter();
+// const { currentUser, logout } = useAuth();
 const { loadMonitorsFromServer } = useMonitors();
 const { isConfigured, loadFromLocalStorage: loadServerConfig } = useServerConfig();
 
@@ -147,18 +157,27 @@ const gridLayouts = [
   { value: '2x2' as GridLayout, label: '四分屏' },
   { value: '3x3' as GridLayout, label: '九分屏' },
   { value: '4x4' as GridLayout, label: '十六分屏' },
-  { value: '5x5' as GridLayout, label: '二十五分屏' }
+  { value: '5x5' as GridLayout, label: '二十五分屏' },
+  { value: '6x6' as GridLayout, label: '三十六分屏' }
 ];
 
+async function exit_app() {
+  invoke("exit_app");
+}
+
+function refreshPage() {
+  location.reload();
+}
+
 const getGridSize = (layout: GridLayout): number => {
-  const sizes = { '1x1': 1, '2x2': 4, '3x3': 9, '4x4': 16, '5x5': 25 };
+  const sizes = { '1x1': 1, '2x2': 4, '3x3': 9, '4x4': 16, '5x5': 25, '6x6': 36 };
   return sizes[layout];
 };
 
-const handleLogout = async (): Promise<void> => {
-  logout();
-  await router.push('/login');
-};
+// const handleLogout = async (): Promise<void> => {
+//   logout();
+//   await router.push('/login');
+// };
 
 const handleServerConfigChanged = async (): Promise<void> => {
   // 配置更新后，重新加载监控
@@ -167,13 +186,13 @@ const handleServerConfigChanged = async (): Promise<void> => {
   }
 };
 
-const handleHighlightMonitor = (monitorId: string): void => {
-  highlightedMonitor.value = monitorId;
-  // 2秒后清除高亮效果
-  setTimeout(() => {
-    highlightedMonitor.value = null;
-  }, 2000);
-};
+// const handleHighlightMonitor = (monitorId: string): void => {
+//   highlightedMonitor.value = monitorId;
+//   // 2秒后清除高亮效果
+//   setTimeout(() => {
+//     highlightedMonitor.value = null;
+//   }, 2000);
+// };
 
 const toggleFullscreen = (): void => {
   if (!document.fullscreenElement) {
@@ -237,6 +256,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 20px;
+  z-index: 1;
 }
 
 .layout-controls {
@@ -301,6 +321,7 @@ onUnmounted(() => {
 .preview-3x3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
 .preview-4x4 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
 .preview-5x5 { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); }
+.preview-6x6 { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); }
 
 .preview-cell {
   background: currentColor;
@@ -314,6 +335,10 @@ onUnmounted(() => {
 }
 
 .toolbar-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -382,6 +407,29 @@ onUnmounted(() => {
 .action-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.exit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.exit-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.exit-btn:hover svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  color: aliceblue;
+}
+
+.exit-btn:hover {
+  transform: translateY(-1px);
+  background: var(--accent-danger);
 }
 
 .user-menu {

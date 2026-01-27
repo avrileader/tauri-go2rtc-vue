@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { useAuth } from '../composables/useAuth';
+// import { useAuth } from '../composables/useAuth';
 import Login from '../views/Login.vue';
 import Dashboard from '../views/Dashboard.vue';
 
@@ -27,16 +27,16 @@ const router = createRouter({
   routes
 });
 
-router.beforeEach((to) => {
-  const { isAuthenticated } = useAuth();
+// router.beforeEach((to) => {
+//   const { isAuthenticated } = useAuth();
 
-  if (to.meta.requiresAuth && !isAuthenticated.value) {
-    return '/login';
-  }
+//   if (to.meta.requiresAuth && !isAuthenticated.value) {
+//     return '/login';
+//   }
 
-  if (to.meta.requiresGuest && isAuthenticated.value) {
-    return '/dashboard';
-  }
-});
+//   if (to.meta.requiresGuest && isAuthenticated.value) {
+//     return '/dashboard';
+//   }
+// });
 
 export default router;

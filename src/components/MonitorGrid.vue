@@ -83,6 +83,7 @@
             v-for="monitor in availableMonitors"
             :key="monitor.id"
             class="monitor-option"
+            :class="{ active: selectedMonitors.filter(id => id !== null).includes(monitor.id) }"
             @click="selectMonitor(monitor.id)"
           >
             <div class="option-icon">
@@ -140,7 +141,8 @@ const gridSizes = {
   '2x2': 4,
   '3x3': 9,
   '4x4': 16,
-  '5x5': 25
+  '5x5': 25,
+  '6x6': 36
 };
 
 const displayMonitors = computed(() => {
@@ -247,6 +249,11 @@ watch(() => props.layout, () => {
 .grid-5x5 {
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(5, 1fr);
+}
+
+.grid-6x6 {
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
 }
 
 .grid-item {
@@ -527,7 +534,7 @@ watch(() => props.layout, () => {
   border: 1px solid var(--border-light);
   border-radius: 16px;
   width: 90%;
-  max-width: 480px;
+  max-width: 960px;
   max-height: 80vh;
   overflow: hidden;
   display: flex;
@@ -590,9 +597,12 @@ watch(() => props.layout, () => {
 }
 
 .monitor-options {
+  display: grid;
   flex: 1;
+  gap: 12px;
   overflow-y: auto;
   padding: 20px 24px 24px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
 }
 
 .no-monitors {
@@ -641,7 +651,6 @@ watch(() => props.layout, () => {
   border-radius: 12px;
   background: var(--bg-primary);
   cursor: pointer;
-  margin-bottom: 8px;
   text-align: left;
   transition: all 0.2s ease;
 }
@@ -651,6 +660,12 @@ watch(() => props.layout, () => {
   background: rgba(16, 163, 127, 0.05);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.monitor-option.active {
+  background: var(--accent-primary);
+  color: var(--text-light);
+  border: 1px solid rgba(16, 163, 127, 0.3);
 }
 
 .monitor-option:last-child {
@@ -680,6 +695,27 @@ watch(() => props.layout, () => {
 }
 
 .monitor-option:hover .option-icon svg {
+  color: var(--text-light);
+}
+
+.monitor-option.active .monitor-status {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.monitor-option.active .option-icon {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.monitor-option.active .option-icon svg {
+  color: var(--text-light);
+}
+
+.monitor-option.active .monitor-status.online .status-dot {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.monitor-option.active .monitor-name {
   color: var(--text-light);
 }
 
@@ -728,6 +764,10 @@ watch(() => props.layout, () => {
   width: 16px;
   height: 16px;
   stroke-width: 2;
+}
+
+.monitor-option.active .option-arrow svg {
+  color: var(--text-light);
 }
 
 .monitor-option:hover .option-arrow {

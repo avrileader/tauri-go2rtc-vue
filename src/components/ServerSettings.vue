@@ -178,6 +178,8 @@ const closeSettings = (): void => {
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
 }
 
 .settings-dialog {
